@@ -72,6 +72,12 @@ classDiagram
         +float unit_price
     }
 
+    class OrderMenuProduct {
+        +int order_menu_id PK FK
+        +int product_id PK FK
+        +int quantity
+    }
+
     class ClosureDay {
         +int id PK
         +date closure_date UK
@@ -98,6 +104,8 @@ classDiagram
     OrderProduct "0..*" --> "1" Product : référence
     Order "1" *-- "0..*" OrderMenu : contient
     OrderMenu "0..*" --> "1" Menu : référence
+    OrderMenu "1" *-- "0..*" OrderMenuProduct : copie la composition
+    OrderMenuProduct "0..*" --> "1" Product : référence
     Menu "1" *-- "1..*" MenuProduct : se compose de
     MenuProduct "0..*" --> "1" Product : inclut
     User ..> UserRole : role
@@ -117,6 +125,7 @@ classDiagram
 | `MenuProduct` | clé primaire composite (`menu_id`, `product_id`) ; `quantity >= 1` |
 | `Order` | `status` vaut `pending` par défaut |
 | `OrderProduct`, `OrderMenu` | `quantity >= 1`, `unit_price >= 0` |
+| `OrderMenuProduct` | clé primaire composite (`order_menu_id`, `product_id`) ; `quantity >= 1` |
 | `ClosureDay` | `closure_date` unique et indexée |
 
 Les clés étrangères sont appliquées par SQLite grâce à `PRAGMA foreign_keys=ON`, activé à chaque connexion dans `database.py`.
@@ -126,6 +135,7 @@ Les clés étrangères sont appliquées par SQLite grâce à `PRAGMA foreign_key
 - **`unit_price` dans les lignes de commande :** le prix est copié au moment de la commande. Les prix du catalogue peuvent changer, mais le montant d'une commande passée doit rester celui qui a été annoncé à l'utilisateur. Un menu a son propre prix (`Menu.price`), distinct de la somme de ses produits.
 - **`MenuProduct` :** table d'association portant une quantité (par exemple 2 boissons dans un menu), ce qui justifie une table dédiée et non une simple relation plusieurs-à-plusieurs.
 - **`OrderProduct` / `OrderMenu` séparées :** une commande peut mélanger produits seuls et menus, chaque type référençant une table différente.
+- **`OrderMenuProduct` (composition figée) :** à la commande d'un menu, la composition du menu (produits et quantité par menu) est copiée dans cette table. Un menu peut être modifié après coup (`update_menu`) : l'annulation d'une commande restitue le stock d'après cette copie, et non d'après la composition actuelle du menu. C'est le même principe que `unit_price`, appliqué à la composition.
 - **Suppression logique (`is_deleted`) :** un produit ou un menu supprimé reste en base pour que l'historique des commandes continue de pointer vers lui.
 - **Stock déduit :** le stock d'un menu n'est pas stocké, il se calcule à partir du stock de ses produits (`crud.get_menu_available_stock`).
 
