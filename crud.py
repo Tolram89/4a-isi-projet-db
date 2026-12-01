@@ -358,14 +358,23 @@ def create_order(
         )
 
     for menu, quantity in resolved_menus:
-        session.add(
-            models.OrderMenu(
-                order_id=order.id,
-                menu_id=menu.id,
-                quantity=quantity,
-                unit_price=menu.price,
-            )
+        order_menu = models.OrderMenu(
+            order_id=order.id,
+            menu_id=menu.id,
+            quantity=quantity,
+            unit_price=menu.price,
         )
+        session.add(order_menu)
+        session.flush()  # génère order_menu.id
+
+        for mp in menu.menu_products:
+            session.add(
+                models.OrderMenuProduct(
+                    order_menu_id=order_menu.id,
+                    product_id=mp.product_id,
+                    quantity=mp.quantity,
+                )
+            )
 
     for product, needed in products_to_update:
         product.stock -= needed
@@ -425,11 +434,10 @@ def update_order_status(
                 session.add(op.product)
 
         for om in order.order_menus:
-            if om.menu is not None:
-                for mp in om.menu.menu_products:
-                    if mp.product is not None:
-                        mp.product.stock += mp.quantity * om.quantity
-                        session.add(mp.product)
+            for omp in om.order_menu_products:
+                if omp.product is not None:
+                    omp.product.stock += omp.quantity * om.quantity
+                    session.add(omp.product)
 
     order.status = new_status
     session.add(order)
