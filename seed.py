@@ -34,18 +34,18 @@ PRODUCTS_SPEC = [
     # --- Cas limites ---
     # Marqué indisponible par un admin (is_available=False)
     {"name": "Milkshake Vanille", "price": 4.00, "stock": 15, "category": "Desserts",
-     "description": "Milkshake vanille (temporairement indisponible)", "is_available": False},
+     "description": "Milkshake à la vanille", "is_available": False},
     # Disponible mais en rupture de stock (stock=0)
     {"name": "Tarte du Jour", "price": 3.50, "stock": 0, "category": "Desserts",
-     "description": "Tarte du jour (rupture de stock)"},
+     "description": "Tarte maison du jour"},
     # Stock très faible : facile de provoquer un "Insufficient stock"
     {"name": "Burger Édition Limitée", "price": 12.00, "stock": 2, "category": "Burgers",
-     "description": "Burger en édition limitée (2 exemplaires)"},
+     "description": "Steak haché, cheddar vieilli, oignons caramélisés, sauce truffée"},
     # Sans catégorie et sans description
     {"name": "Sachet de Sauce", "price": 0.50, "stock": 100, "category": None},
     # Supprimé logiquement (is_deleted=True) : invisible dans la carte
     {"name": "Salade Composée", "price": 6.50, "stock": 10, "category": "Accompagnements",
-     "description": "Retirée de la carte", "is_deleted": True},
+     "description": "Salade verte, tomates, concombre, maïs, vinaigrette", "is_deleted": True},
 ]
 
 # start / end : décalage en jours par rapport à aujourd'hui (end=None -> permanent)
@@ -58,7 +58,7 @@ MENUS_SPEC = [
      "description": "Burger Végétarien + Frites Maison + Eau Minérale 50cl",
      "items": [("Burger Végétarien", 1), ("Frites Maison", 1), ("Eau Minérale 50cl", 1)]},
     {"name": "Menu Étudiant Semaine", "price": 13.00, "start": 0, "end": 7,
-     "description": "Formule complète avec dessert offerte cette semaine",
+     "description": "Burger Classique + Frites Maison + Cola 33cl + Cookie Chocolat",
      "items": [("Burger Classique", 1), ("Frites Maison", 1), ("Cola 33cl", 1), ("Cookie Chocolat", 1)]},
 
     # --- Cas limites ---
@@ -68,31 +68,31 @@ MENUS_SPEC = [
      "items": [("Burger Classique", 2), ("Frites Maison", 2), ("Cola 33cl", 2)]},
     # Limité à un seul jour (start_date == end_date), ici demain
     {"name": "Menu du Jour", "price": 9.50, "start": 1, "end": 1,
-     "description": "Valable uniquement demain",
+     "description": "Burger Végétarien + Frites Maison",
      "items": [("Burger Végétarien", 1), ("Frites Maison", 1)]},
     # Pas encore valide (commence dans 30 jours)
     {"name": "Menu Futur", "price": 14.00, "start": 30, "end": None,
-     "description": "Disponible dans 30 jours",
+     "description": "Burger Édition Limitée + Frites Maison",
      "items": [("Burger Édition Limitée", 1), ("Frites Maison", 1)]},
     # Déjà expiré (terminé il y a 7 jours)
     {"name": "Menu Expiré", "price": 10.00, "start": -14, "end": -7,
-     "description": "Menu terminé",
+     "description": "Burger Classique + Eau Minérale 50cl",
      "items": [("Burger Classique", 1), ("Eau Minérale 50cl", 1)]},
     # Désactivé par un admin (is_available=False)
     {"name": "Menu Indisponible", "price": 10.50, "start": 0, "end": None,
-     "description": "Désactivé par un administrateur", "is_available": False,
+     "description": "Burger Végétarien + Cola 33cl", "is_available": False,
      "items": [("Burger Végétarien", 1), ("Cola 33cl", 1)]},
     # Supprimé logiquement (is_deleted=True)
     {"name": "Menu Supprimé", "price": 10.00, "start": 0, "end": None,
-     "description": "Menu retiré de la carte", "is_deleted": True,
+     "description": "Burger Classique + Cola 33cl", "is_deleted": True,
      "items": [("Burger Classique", 1), ("Cola 33cl", 1)]},
     # Contient un produit en rupture de stock -> stock du menu = 0
     {"name": "Menu Rupture", "price": 9.00, "start": 0, "end": None,
-     "description": "Contient la Tarte du Jour (stock à 0)",
+     "description": "Tarte du Jour + Cola 33cl",
      "items": [("Tarte du Jour", 1), ("Cola 33cl", 1)]},
     # Contient un produit indisponible -> menu inutilisable
     {"name": "Menu Produit Indisponible", "price": 9.00, "start": 0, "end": None,
-     "description": "Contient le Milkshake Vanille (indisponible)",
+     "description": "Milkshake Vanille + Frites Maison",
      "items": [("Milkshake Vanille", 1), ("Frites Maison", 1)]},
 ]
 
