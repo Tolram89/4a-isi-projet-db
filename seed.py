@@ -15,7 +15,6 @@ password_hasher = PasswordHash.recommended()
 
 CATEGORIES = ["Burgers", "Accompagnements", "Boissons", "Desserts"]
 
-
 # category=None -> produit sans catégorie (category_id facultatif)
 PRODUCTS_SPEC = [
     # --- Produits "normaux" ---
@@ -53,47 +52,47 @@ PRODUCTS_SPEC = [
 MENUS_SPEC = [
     # --- Menus "normaux" ---
     {"name": "Menu Classique", "price": 11.50, "start": 0, "end": None,
-     "description": "Burger Classique + Frites Maison + Cola 33cl",
+     "description": "Le grand classique de la maison",
      "items": [("Burger Classique", 1), ("Frites Maison", 1), ("Cola 33cl", 1)]},
     {"name": "Menu Veggie", "price": 11.00, "start": 0, "end": None,
-     "description": "Burger Végétarien + Frites Maison + Eau Minérale 50cl",
+     "description": "La formule végétarienne",
      "items": [("Burger Végétarien", 1), ("Frites Maison", 1), ("Eau Minérale 50cl", 1)]},
     {"name": "Menu Étudiant Semaine", "price": 13.00, "start": 0, "end": 7,
-     "description": "Burger Classique + Frites Maison + Cola 33cl + Cookie Chocolat",
+     "description": "La formule complète pour bien tenir la journée",
      "items": [("Burger Classique", 1), ("Frites Maison", 1), ("Cola 33cl", 1), ("Cookie Chocolat", 1)]},
 
     # --- Cas limites ---
     # Quantités > 1 dans la composition (teste mp.quantity * quantité commandée)
     {"name": "Menu Duo", "price": 20.00, "start": 0, "end": None,
-     "description": "2 Burgers Classiques + 2 Frites + 2 Colas",
+     "description": "Idéal à partager",
      "items": [("Burger Classique", 2), ("Frites Maison", 2), ("Cola 33cl", 2)]},
     # Limité à un seul jour (start_date == end_date), ici demain
     {"name": "Menu du Jour", "price": 9.50, "start": 1, "end": 1,
-     "description": "Burger Végétarien + Frites Maison",
+     "description": "La suggestion de la maison",
      "items": [("Burger Végétarien", 1), ("Frites Maison", 1)]},
     # Pas encore valide (commence dans 30 jours)
     {"name": "Menu Futur", "price": 14.00, "start": 30, "end": None,
-     "description": "Burger Édition Limitée + Frites Maison",
+     "description": None,  # menu sans description (champ facultatif)
      "items": [("Burger Édition Limitée", 1), ("Frites Maison", 1)]},
     # Déjà expiré (terminé il y a 7 jours)
     {"name": "Menu Expiré", "price": 10.00, "start": -14, "end": -7,
-     "description": "Burger Classique + Eau Minérale 50cl",
+     "description": "Notre formule de saison",
      "items": [("Burger Classique", 1), ("Eau Minérale 50cl", 1)]},
     # Désactivé par un admin (is_available=False)
     {"name": "Menu Indisponible", "price": 10.50, "start": 0, "end": None,
-     "description": "Burger Végétarien + Cola 33cl", "is_available": False,
+     "description": "La formule fraîcheur", "is_available": False,
      "items": [("Burger Végétarien", 1), ("Cola 33cl", 1)]},
     # Supprimé logiquement (is_deleted=True)
     {"name": "Menu Supprimé", "price": 10.00, "start": 0, "end": None,
-     "description": "Burger Classique + Cola 33cl", "is_deleted": True,
+     "description": "La formule express", "is_deleted": True,
      "items": [("Burger Classique", 1), ("Cola 33cl", 1)]},
     # Contient un produit en rupture de stock -> stock du menu = 0
     {"name": "Menu Rupture", "price": 9.00, "start": 0, "end": None,
-     "description": "Tarte du Jour + Cola 33cl",
+     "description": "Pour finir sur une note sucrée",
      "items": [("Tarte du Jour", 1), ("Cola 33cl", 1)]},
     # Contient un produit indisponible -> menu inutilisable
     {"name": "Menu Produit Indisponible", "price": 9.00, "start": 0, "end": None,
-     "description": "Milkshake Vanille + Frites Maison",
+     "description": "Pour les gourmands",
      "items": [("Milkshake Vanille", 1), ("Frites Maison", 1)]},
 ]
 
