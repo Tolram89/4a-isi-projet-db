@@ -15,6 +15,7 @@ password_hasher = PasswordHash.recommended()
 
 CATEGORIES = ["Burgers", "Accompagnements", "Boissons", "Desserts"]
 
+
 # category=None -> produit sans catégorie (category_id facultatif)
 PRODUCTS_SPEC = [
     # --- Produits "normaux" ---
