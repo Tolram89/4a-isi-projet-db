@@ -72,6 +72,7 @@ class OrderMenu(SQLModel, table=True):
     
     order: Order = Relationship(back_populates="order_menus")
     menu: "Menu" = Relationship(back_populates="order_menus")
+    order_menu_products: list["OrderMenuProduct"] = Relationship(back_populates="order_menu")
 
 
 class Menu(SQLModel, table=True):
@@ -108,4 +109,12 @@ class Product(SQLModel, table=True):
     category: Optional[Category] = Relationship(back_populates="products")
     order_products: list["OrderProduct"] = Relationship(back_populates="product")
     menu_products: list["MenuProduct"] = Relationship(back_populates="product")
+    order_menu_products: list["OrderMenuProduct"] = Relationship(back_populates="product")
 
+class OrderMenuProduct(SQLModel, table=True):
+    quantity: int = Field(ge=1)
+    order_menu_id: int = Field(primary_key=True, foreign_key="ordermenu.id")
+    product_id: int = Field(primary_key=True, foreign_key="product.id")
+
+    order_menu: "OrderMenu" = Relationship(back_populates="order_menu_products")
+    product: "Product" = Relationship(back_populates="order_menu_products")
